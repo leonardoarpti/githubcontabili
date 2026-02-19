@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Normas Contábeis - Estudo</title>
+
+<style>
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f9; }
+.container { display: flex; height: 100vh; }
+
+.sidebar {
+  width: 300px;
+  background: #0d1b2a;
+  color: white;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.menu-titulo {
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #1b263b;
+}
+
+.menu-capitulo {
+  cursor: pointer;
+  margin-left: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #243447;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.submenu {
+  margin-left: 18px;
+  display: none;
+}
+
+.submenu button {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #27374d;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+}
+
+.submenu button:hover { background: #526d82; }
+
+.ativo { background: #00b4d8 !important; color: black !important; font-weight: bold; }
+
+.content { flex: 1; padding: 30px; overflow-y: auto; }
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card h3 { margin-top: 0; color: #0d1b2a; }
+
+.highlight-key {
+  background-color: #ffe066;
+  font-weight: bold;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="sidebar">
+
+<!-- NBC PG 100 -->
+<div class="menu-titulo" onclick="toggleMenu('nbc100')">📘 NBC PG 100</div>
+
+<div class="submenu" id="nbc100">
+
+<!-- SEÇÃO 110 -->
+<div class="menu-capitulo" onclick="toggleMenu('sec110')">SEÇÃO 110 – PRINCÍPIOS FUNDAMENTAIS</div>
+<div class="submenu" id="sec110">
+<button onclick="carregar('geral110', this)">Geral</button>
+<button onclick="carregar('111', this)">SUBSEÇÃO 111 – INTEGRIDADE</button>
+<button onclick="carregar('112', this)">SUBSEÇÃO 112 – OBJETIVIDADE</button>
+<button onclick="carregar('113', this)">SUBSEÇÃO 113 – COMPETÊNCIA PROFISSIONAL E DEVIDO ZELO</button>
+<button onclick="carregar('114', this)">SUBSEÇÃO 114 – CONFIDENCIALIDADE</button>
+<button onclick="carregar('115', this)">SUBSEÇÃO 115 – COMPORTAMENTO PROFISSIONAL</button>
+</div>
+
+<!-- SEÇÃO 120 -->
+<div class="menu-capitulo" onclick="toggleMenu('sec120')">SEÇÃO 120 – ESTRUTURA CONCEITUAL</div>
+<div class="submenu" id="sec120">
+<button onclick="carregar('introducao120', this)">Introdução</button>
+<button onclick="carregar('geral120', this)">Geral</button>
+<button onclick="carregar('ameacas', this)">Identificação de Ameaças</button>
+<button onclick="carregar('avaliacao', this)">Avaliação de Ameaças</button>
+<button onclick="carregar('salvaguardas', this)">Aplicação de Salvaguardas</button>
+<button onclick="carregar('outras', this)">Outras considerações ao aplicar a estrutura conceitual</button>
+</div>
+
+</div>
+
+<!-- ITG 2000 -->
+<div class="menu-titulo" onclick="toggleMenu('itg2000')">📗 ITG 2000</div>
+<div class="submenu" id="itg2000">
+<button onclick="carregar('itgResumo', this)">Resumo Geral</button>
+</div>
+
+<!-- NBC TG 26 -->
+<div class="menu-titulo" onclick="toggleMenu('nbc26')">📙 NBC TG 26</div>
+<div class="submenu" id="nbc26">
+<button onclick="carregar('nbc26Resumo', this)">Resumo Geral</button>
+</div>
+
+</div>
+
+<div class="content" id="conteudo"></div>
+
+</div>
+
+<script>
+
+function toggleMenu(id) {
+  const menu = document.getElementById(id);
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+
+function limparAtivos(){
+  document.querySelectorAll('button').forEach(btn => btn.classList.remove('ativo'));
+}
+
+function carregar(secao, botao){
+
+limparAtivos();
+botao.classList.add('ativo');
+
+if(secao === 'geral110'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>110.1A1 — Princípios Fundamentais</h3>
+<p><strong>Existem cinco princípios fundamentais de ética para os profissionais da contabilidade:</strong></p>
+
+<p><strong>(a) Integridade</strong> – ser direto e honesto em todas as relações profissionais e comerciais.</p>
+
+<p><strong>(b) Objetividade</strong> – exercer julgamentos profissional ou comercial sem que seja comprometido por:</p>
+<ul>
+<li>(i) comportamento tendencioso;</li>
+<li>(ii) conflito de interesses; ou</li>
+<li>(iii) influência indevida de, ou confiança indevida, em pessoas, organizações, tecnologia ou outros fatores.</li>
+</ul>
+
+<p><strong>(c) Competência profissional e devido zelo</strong> – para:</p>
+<ul>
+<li>(i) obter e manter conhecimento profissional e habilidade no nível necessário para assegurar que o cliente ou a organização empregadora receba serviço profissional competente, com base em padrões técnicos e profissionais atuais e legislação relevante; e</li>
+<li>(ii) atuar de forma diligente e de acordo com os padrões técnicos e profissionais aplicáveis.</li>
+</ul>
+
+<p><strong>(d) Confidencialidade</strong> – respeitar a confidencialidade das informações obtidas em decorrência de relações profissionais e comerciais.</p>
+
+<p><strong>(e) Comportamento profissional</strong> – Para:</p>
+<ul>
+<li>(i) cumprir com as leis e os regulamentos pertinentes relevantes;</li>
+<li>(ii) comportar-se de maneira consistente com a responsabilidade da profissão para agir de acordo com o interesse público em todas as atividades profissionais; e</li>
+<li>(iii) evitar qualquer conduta da qual o profissional da contabilidade tenha conhecimento ou deva ter conhecimento que possa desacreditar a profissão. (Alterado pela Revisão NBC 24)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>R110.2</h3>
+<p>O profissional da contabilidade deve cumprir com cada um dos princípios fundamentais.</p>
+</div>
+
+<div class='card'>
+<h3>110.2A1</h3>
+<p>Os princípios fundamentais de ética estabelecem o padrão de comportamento esperado do profissional da contabilidade.</p>
+<p>A estrutura conceitual estabelece a abordagem que o profissional da contabilidade deve aplicar no cumprimento dos princípios fundamentais.</p>
+<p>As subseções de 111 a 115 apresentam requisitos e material de aplicação relacionados com cada um dos princípios fundamentais. (Incluído pela Revisão NBC 24)</p>
+</div>
+
+<div class='card'>
+<h3>110.2A2 — Conflito entre Princípios</h3>
+<p>O profissional pode enfrentar situação em que o cumprimento de um princípio esteja em conflito com outro. Pode considerar consulta, de forma anônima se necessário, com:</p>
+<ul>
+<li>• outros dentro da firma ou organização empregadora;</li>
+<li>• responsáveis pela governança;</li>
+<li>• órgão profissional;</li>
+<li>• órgão regulador;</li>
+<li>• assessores jurídicos.</li>
+</ul>
+<p>Essa consulta não desobriga da responsabilidade de exercer julgamento profissional para resolver o conflito ou, se necessário e salvo se proibido por lei ou regulamento, desassociar-se do assunto que criou o conflito.</p>
+</div>
+
+<div class='card'>
+<h3>110.2A3 — Documentação</h3>
+<p>O profissional deve documentar:</p>
+<ul>
+<li>• a essência da questão;</li>
+<li>• os detalhes das discussões;</li>
+<li>• as decisões tomadas; e</li>
+<li>• a lógica dessas decisões.</li>
+</ul>
+</div>
+
+`;
+}
+
+if(secao === '111'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R111.1</h3>
+<p>O profissional da contabilidade <strong>deve cumprir</strong> com o princípio da <strong>integridade</strong> que requer que ele seja direto e honesto em todos os relacionamentos profissionais e comerciais.</p>
+</div>
+
+<div class='card'>
+<h3>111.1A1</h3>
+<p><strong>Integridade</strong> envolve negociação justa, veracidade e força de caráter para agir adequadamente, mesmo ao enfrentar pressão para agir de outra forma ou quando isso puder criar possíveis consequências pessoais ou organizacionais adversas. (Alterado pela Revisão NBC 24)</p>
+</div>
+
+<div class='card'>
+<h3>111.1A2</h3>
+<p>Agir adequadamente envolve:</p>
+<ul>
+<li>(a) manter-se firme quando confrontado com dilemas e situações difíceis; ou</li>
+<li>(b) desafiar os demais conforme e quando as circunstâncias assim justificarem, de maneira apropriada às circunstâncias. (Incluído pela Revisão NBC 24)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>R111.2</h3>
+<p>O profissional da contabilidade <strong>não deve</strong>, de forma consciente, estar associado com relatórios, declarações, comunicações ou outras informações nos quais ele acredita que as informações:</p>
+<ul>
+<li>(a) contenham declaração significativamente falsa ou enganosa;</li>
+<li>(b) contenham declarações ou informações fornecidas de maneira leviana; ou</li>
+<li>(c) omitam ou ocultem informações necessárias em casos em que essa omissão ou ocultação seria enganosa.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>111.2A1</h3>
+<p>Se o profissional da contabilidade fornece relatório modificado com relação a tal relatório, declaração, comunicação ou outras informações, ele <strong>não está violando</strong> o item R111.2.</p>
+</div>
+
+<div class='card'>
+<h3>R111.3</h3>
+<p>Quando o profissional da contabilidade toma conhecimento de que esteve associado com as informações descritas no item R111.2, ele <strong>deve tomar providências</strong> para <strong>desassociar-se</strong> dessas informações.</p>
+</div>
+
+`;
+}
+
+if(secao === '112'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R112.1</h3>
+<p>O profissional da contabilidade <strong>deve cumprir</strong> com o princípio da <strong>objetividade</strong> que requer que ele atue sem estar comprometido por:</p>
+<ul>
+<li>(a) comportamento tendencioso;</li>
+<li>(b) conflito de interesses; ou</li>
+<li>(c) influência indevida ou confiança indevida em pessoas, organizações, tecnologia ou outros fatores. (Alterado pela Revisão NBC 24)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>R112.2</h3>
+<p>O profissional da contabilidade <strong>não deve</strong> realizar uma atividade profissional se uma circunstância ou relação influenciar, de forma indevida, o seu <strong>julgamento</strong> com relação a essa atividade.</p>
+</div>
+
+`;
+}
+
+if(secao === '113'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R113.1</h3>
+<p>O profissional da contabilidade <strong>deve cumprir</strong> com o princípio da <strong>competência profissional e devido zelo</strong> que requer que ele:</p>
+<ul>
+<li>(a) obtenha e mantenha conhecimento profissional e habilidade no nível necessário para assegurar que o cliente ou a organização empregadora receba serviço profissional competente, com base em padrões técnicos e profissionais atuais e legislação relevante; e</li>
+<li>(b) aja de forma diligente e de acordo com os padrões técnicos e profissionais aplicáveis.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>113.1A1</h3>
+<p>Atender a clientes e organizações empregadoras com competência profissional envolve o exercício de bom senso na aplicação de conhecimentos e habilidades profissionais. (Alterado pela Revisão NBC 28)</p>
+</div>
+
+<div class='card'>
+<h3>113.1A2</h3>
+<p>O conhecimento e as habilidades necessárias variam conforme a natureza da atividade realizada. Além do conhecimento técnico pertinente, habilidades interpessoais, de comunicação e organizacionais facilitam a interação com entidades e profissionais. (Incluído pela Revisão NBC 28)</p>
+</div>
+
+<div class='card'>
+<h3>113.1A3</h3>
+<p>Manter a competência profissional requer consciência contínua e entendimento dos desenvolvimentos técnicos, profissionais, comerciais e tecnológicos relevantes. O desenvolvimento profissional contínuo permite desenvolver e manter capacidades para atuar com competência. (Renumerado pela Revisão NBC 28)</p>
+</div>
+
+<div class='card'>
+<h3>113.1A4</h3>
+<p>A diligência abrange a responsabilidade de agir de forma cuidadosa, exaustiva e tempestiva, conforme os requisitos da designação. (Renumerado pela Revisão NBC 28)</p>
+</div>
+
+<div class='card'>
+<h3>R113.2</h3>
+<p>O profissional da contabilidade <strong>deve tomar providências razoáveis</strong> para assegurar que os que trabalham sob sua autoridade tenham treinamento e supervisão adequados.</p>
+</div>
+
+<div class='card'>
+<h3>R113.3</h3>
+<p>Quando apropriado, o profissional da contabilidade <strong>deve informar</strong> clientes, organização empregadora ou outros usuários sobre as limitações inerentes às atividades e explicar as implicações dessas limitações. (Alterado pela Revisão NBC 28)</p>
+</div>
+
+`;
+}
+
+if(secao === '114'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R114.1</h3>
+<p>O profissional da contabilidade <strong>deverá cumprir</strong> o princípio da <strong>confidencialidade</strong>, que exige que respeite a confidencialidade das informações adquiridas no curso das relações profissionais e comerciais. O profissional deverá:</p>
+<ul>
+<li>(a) estar alerta para a possibilidade de divulgação inadvertida, inclusive em ambiente social;</li>
+<li>(b) manter a confidencialidade dentro da firma ou organização empregadora;</li>
+<li>(c) manter a confidencialidade das informações de cliente em potencial;</li>
+<li>(d) tomar medidas razoáveis para garantir que o pessoal sob seu controle cumpra o dever de confidencialidade. (Alterado pela Revisão NBC 28)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>114.1A1</h3>
+<p>Manter a confidencialidade implica tomar medidas apropriadas para proteger as informações no curso de sua coleta, uso, transferência, armazenamento, retenção, divulgação e destruição legal. (Incluído pela Revisão NBC 28)</p>
+</div>
+
+<div class='card'>
+<h3>R114.2</h3>
+<p>Sujeito ao item R114.3, o profissional <strong>não deverá</strong>:</p>
+<ul>
+<li>(a) divulgar fora da firma informações confidenciais;</li>
+<li>(b) usar informações confidenciais para benefício próprio ou de terceiros;</li>
+<li>(c) usar ou divulgar informações após o término da relação profissional;</li>
+<li>(d) utilizar ou divulgar informações protegidas, mesmo que tenham se tornado públicas. (Alterado pela Revisão NBC 28)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>R114.3 — Exceções</h3>
+<p>O profissional <strong>poderá divulgar ou usar</strong> informações confidenciais quando:</p>
+<ul>
+<li>(a) houver dever ou direito legal ou profissional;</li>
+<li>(b) houver autorização válida do cliente ou autoridade competente e não for proibido por lei. (Incluído pela Revisão NBC 28)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>114.3A1</h3>
+<p>A confidencialidade serve ao <strong>interesse público</strong>. Pode haver dever ou direito de divulgação quando:</p>
+<ul>
+<li>(a) exigido por lei (ex.: produção de documentos ou comunicação a autoridades);</li>
+<li>(b) houver dever profissional, como revisão de qualidade, investigação por órgão regulador, defesa em processo judicial ou cumprimento de normas técnicas e éticas.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>114.3A2 — Fatores a Considerar</h3>
+<ul>
+<li>• possível prejuízo às partes envolvidas;</li>
+<li>• se todas as informações relevantes são conhecidas e comprovadas;</li>
+<li>• meio de comunicação e destinatário apropriado;</li>
+<li>• leis e regulamentos aplicáveis (inclusive privacidade).</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>114.3A3</h3>
+<p>Ao buscar autorização para uso ou divulgação (ex.: treinamento, pesquisa, tecnologia), considerar:</p>
+<ul>
+<li>• natureza das informações;</li>
+<li>• finalidade do uso;</li>
+<li>• quem realizará a atividade;</li>
+<li>• possibilidade de identificação do profissional ou entidade envolvida.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>R114.4</h3>
+<p>O profissional <strong>deve continuar a cumprir</strong> o princípio da confidencialidade mesmo após o término da relação profissional. Pode usar experiência adquirida, mas <strong>não deve usar ou divulgar</strong> informação confidencial obtida anteriormente. (Alterado pela Revisão NBC 28)</p>
+</div>
+
+`;
+}
+
+if(secao === '115'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R115.1</h3>
+<p>O profissional da contabilidade <strong>deve cumprir</strong> com o princípio de <strong>comportamento profissional</strong> que requer que:</p>
+<ul>
+<li>(a) ele cumpra com as leis e os regulamentos pertinentes;</li>
+<li>(b) ele comporte-se de maneira consistente com a responsabilidade da profissão em agir de acordo com o <strong>interesse público</strong> em todas as atividades profissionais e relações comerciais; e</li>
+<li>(c) ele evite qualquer conduta da qual ele tem conhecimento ou deveria ter conhecimento que pode desacreditar a profissão. (Alterado pela Revisão NBC 24)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>115.1A1</h3>
+<p>A conduta que pode desacreditar a profissão inclui aquela que um terceiro informado e prudente poderia concluir que afetaria, de forma adversa, a boa reputação da profissão.</p>
+</div>
+
+<div class='card'>
+<h3>R115.2</h3>
+<p>Ao realizar atividades de marketing ou promocionais, o profissional da contabilidade <strong>não deve desprestigiar</strong> a profissão. O profissional <strong>deve ser honesto e verdadeiro</strong> e <strong>não deve fazer</strong>:</p>
+<ul>
+<li>(a) declarações exageradas sobre os serviços oferecidos ou sobre suas qualificações ou experiências; ou</li>
+<li>(b) referências depreciativas ou comparações infundadas com o trabalho de outros.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>115.2A1</h3>
+<p>Se o profissional da contabilidade estiver em dúvida quanto à adequação da forma de publicidade ou marketing, ele <strong>deve consultar</strong> o órgão profissional relevante.</p>
+</div>
+
+`;
+}
+
+if(secao === 'introducao120'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>120.1 — Introdução</h3>
+<p>As circunstâncias nas quais o profissional da contabilidade trabalha podem gerar <strong>ameaças</strong> ao cumprimento dos princípios fundamentais. A Seção 120 descreve os requisitos e o material de aplicação, incluindo uma <strong>estrutura conceitual</strong>, para auxiliar o profissional da contabilidade no cumprimento dos princípios fundamentais e da sua responsabilidade de agir no <strong>interesse público</strong>.</p>
+
+<p>Esses requisitos e material de aplicação abrangem ampla gama de fatos e circunstâncias, incluindo atividades profissionais, interesses e relações que criam ameaças ao cumprimento dos princípios fundamentais. Além disso, impedem que o profissional conclua que uma situação é permitida apenas porque não está expressamente proibida pelo Código.</p>
+</div>
+
+<div class='card'>
+<h3>120.2 — Abordagem da Estrutura Conceitual</h3>
+<p>A estrutura conceitual especifica que o profissional da contabilidade deve:</p>
+<ul>
+<li>(a) identificar ameaças ao cumprimento dos princípios fundamentais;</li>
+<li>(b) avaliar as ameaças identificadas; e</li>
+<li>(c) tratar as ameaças para eliminá-las ou reduzi-las a um nível aceitável.</li>
+</ul>
+</div>
+
+`;
+}
+
+if(secao === 'geral120'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R120.3</h3>
+<p>O profissional da contabilidade <strong>deve aplicar</strong> a <strong>estrutura conceitual</strong> para identificar, avaliar e tratar as ameaças ao cumprimento dos princípios fundamentais descritos na Seção 110.</p>
+</div>
+
+<div class='card'>
+<h3>120.3A1</h3>
+<p>Os requisitos e o material de aplicação adicionais pertinentes para a aplicação da estrutura conceitual estão descritos na:</p>
+<ul>
+<li>(a) NBC PG 200 – Contadores Empregados (Contadores Internos);</li>
+<li>(b) NBC PG 300 – Contadores que Prestam Serviços (Contadores Externos); e</li>
+<li>(c) Normas Internacionais de Independência, como segue:</li>
+<ul>
+<li>(i) NBC PA 400 – Independência para Trabalho de Auditoria e Revisão; e</li>
+<li>(ii) NBC PO 900 – Independência para Trabalho de Asseguração Diferente de Auditoria e Revisão.</li>
+</ul>
+</ul>
+</div>
+
+<div class='card'>
+<h3>R120.4</h3>
+<p>Ao lidar com uma questão ética, o profissional da contabilidade deve considerar o contexto no qual a questão surgiu ou pode surgir. Quando atuar na prática pública, seja como contratado, empregado ou proprietário, deve cumprir com as disposições da NBC PG 200 aplicáveis às circunstâncias.</p>
+</div>
+
+<div class='card'>
+<h3>R120.5</h3>
+<p>Ao aplicar a estrutura conceitual, o profissional da contabilidade deve:</p>
+<ul>
+<li>(a) ter uma mente questionadora;</li>
+<li>(b) exercer o julgamento profissional; e</li>
+<li>(c) usar o teste do terceiro informado e prudente descrito no item 120.5A9. (Alterado pela Revisão NBC 28)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>Ter uma mente questionadora — 120.5A1 a 120.5A3</h3>
+<p><strong>120.5A1</strong> Uma mente questionadora é pré-requisito para entender os fatos e circunstâncias necessários à aplicação adequada da estrutura conceitual, envolvendo:</p>
+<ul>
+<li>(a) considerar a fonte, relevância e suficiência das informações obtidas; e</li>
+<li>(b) estar aberto e alerta para investigação adicional. (Incluído pela Revisão NBC 24)</li>
+</ul>
+
+<p><strong>120.5A2</strong> Ao considerar as informações, pode avaliar se:</p>
+<ul>
+<li>• surgiram novas informações ou mudanças nos fatos;</li>
+<li>• há comportamento tendencioso ou interesse próprio;</li>
+<li>• faltam informações potencialmente relevantes;</li>
+<li>• há inconsistência entre fatos e expectativas;</li>
+<li>• existe base razoável para conclusão; ou</li>
+<li>• outras conclusões razoáveis poderiam ser alcançadas. (Incluído pela Revisão NBC 24)</li>
+</ul>
+
+<p><strong>120.5A3</strong> Todos os profissionais devem ter mente questionadora ao identificar, avaliar e tratar ameaças. Devem também exercer <strong>ceticismo profissional</strong>, conforme normas de auditoria e asseguração. (Incluído pela Revisão NBC 24)</p>
+</div>
+
+<div class='card'>
+<h3>Exercício do julgamento profissional — 120.5A4 a 120.5A8</h3>
+<p><strong>120.5A4</strong> Julgamento profissional envolve aplicação de treinamento, conhecimento, habilidade e experiência proporcional aos fatos e circunstâncias. (Alterado pela Revisão NBC 24)</p>
+
+<p><strong>120.5A5</strong> Pode considerar se:</p>
+<ul>
+<li>• possui conhecimento e experiência suficientes;</li>
+<li>• é necessário consultar outras pessoas;</li>
+<li>• existe preconceito ou comportamento tendencioso próprio. (Alterado pela Revisão NBC 24)</li>
+</ul>
+
+<p><strong>120.5A6</strong> O julgamento pode exigir considerar complexidade decorrente da interação entre fatos incertos e premissas interdependentes. (Incluído pela Revisão NBC 28)</p>
+
+<p><strong>120.5A7</strong> Gerenciar complexidade envolve:</p>
+<ul>
+<li>• conscientizar a organização sobre incertezas; e</li>
+<li>• monitorar mudanças que impactem julgamentos feitos. (Incluído pela Revisão NBC 28)</li>
+</ul>
+
+<p><strong>120.5A8</strong> Também pode envolver:</p>
+<ul>
+<li>• analisar elementos incertos e interdependentes;</li>
+<li>• usar tecnologia para análise de dados;</li>
+<li>• consultar especialistas. (Incluído pela Revisão NBC 28)</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>Terceiro informado e prudente — 120.5A9</h3>
+<p>O teste do terceiro informado e prudente considera se as mesmas conclusões seriam provavelmente obtidas por outra parte, com conhecimento e experiência pertinentes, avaliando de forma imparcial todos os fatos e circunstâncias conhecidos ou razoavelmente conhecidos na época da conclusão. (Renumerado pela Revisão NBC 28)</p>
+</div>
+
+`;
+}
+
+if(secao === 'ameacas'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R120.6 — Identificação de ameaças</h3>
+<p>O profissional da contabilidade <strong>deve identificar ameaças</strong> ao cumprimento dos princípios fundamentais.</p>
+</div>
+
+<div class='card'>
+<h3>120.6A1</h3>
+<p>O entendimento dos fatos e circunstâncias, incluindo quaisquer atividades profissionais, interesses e relacionamentos que podem comprometer o cumprimento dos princípios fundamentais, é um pré-requisito para a identificação de ameaças. A existência de condições, políticas e procedimentos estabelecidos pela profissão, legislação, regulamentação, firma ou organização empregadora que possam melhorar a postura ética também pode auxiliar na identificação de ameaças. O item 120.8A2 inclui exemplos gerais dessas condições, políticas e procedimentos que são fatores relevantes na avaliação dos níveis de ameaças.</p>
+</div>
+
+<div class='card'>
+<h3>120.6A2</h3>
+<p>Ameaças ao cumprimento dos princípios fundamentais podem ser criadas por vasta gama de fatos e circunstâncias. Não é possível definir todas as situações que criam ameaças. A natureza dos trabalhos e das designações pode diferir e, consequentemente, diferentes tipos de ameaças podem ser criadas.</p>
+</div>
+
+<div class='card'>
+<h3>120.6A3 — Categorias de Ameaças</h3>
+<p>As ameaças ao cumprimento dos princípios fundamentais se enquadram em uma ou mais das seguintes categorias:</p>
+<ul>
+<li><strong>(a) Ameaça de interesse próprio</strong> – interesse financeiro ou outro interesse influenciando inadequadamente o julgamento ou comportamento;</li>
+<li><strong>(b) Ameaça de autorrevisão</strong> – falha em avaliar adequadamente julgamento anterior ou trabalho desenvolvido anteriormente;</li>
+<li><strong>(c) Ameaça de defesa de interesse do cliente</strong> – promoção ou defesa de posição de cliente a ponto de comprometer a objetividade;</li>
+<li><strong>(d) Ameaça de familiaridade</strong> – relacionamento longo ou próximo levando à solidariedade indevida ou aceitação sem questionamento;</li>
+<li><strong>(e) Ameaça de intimidação</strong> – dissuasão de agir objetivamente devido a pressões reais ou aparentes.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>120.6A4</h3>
+<p>Uma circunstância pode criar mais de uma ameaça, e uma ameaça pode afetar o cumprimento de mais de um dos princípios fundamentais.</p>
+</div>
+
+`;
+}
+
+if(secao === 'avaliacao'){
+conteudo.innerHTML = `
+
+<div class='card'>
+<h3>R120.7</h3>
+<p>Quando o profissional da contabilidade identificar uma ameaça ao cumprimento dos princípios fundamentais, ele <strong>deve avaliar</strong> se essa ameaça está em <strong>nível aceitável</strong>.</p>
+</div>
+
+<div class='card'>
+<h3>Nível aceitável — 120.7A1</h3>
+<p><strong>Nível aceitável</strong> é o nível no qual o profissional da contabilidade que usa o teste do <strong>terceiro informado e prudente</strong> provavelmente concluiria que ele está cumprindo com os princípios fundamentais.</p>
+</div>
+
+<div class='card'>
+<h3>Fatores relevantes na avaliação do nível das ameaças — 120.8A1</h3>
+<p>A consideração dos fatores <strong>qualitativos</strong>, assim como <strong>quantitativos</strong>, é relevante na avaliação das ameaças, assim como o <strong>efeito combinado de ameaças múltiplas</strong>, quando aplicável.</p>
+</div>
+
+<div class='card'>
+<h3>120.8A2 — Condições, políticas e procedimentos relevantes</h3>
+<p>A existência de condições, políticas e procedimentos descritos no item 120.6A1 também pode ser fator relevante na avaliação do nível das ameaças ao cumprimento dos princípios fundamentais.</p>
+<p><strong>Exemplos:</strong></p>
+<ul>
+<li>• exigências de governança corporativa;</li>
+<li>• exigências educacionais, de formação e de experiência para a profissão;</li>
+<li>• sistemas eficientes de denúncia que permitem chamar atenção para comportamento antiético;</li>
+<li>• dever explicitamente declarado de comunicar violações de exigências éticas;</li>
+<li>• monitoramento de órgãos profissionais ou reguladores e procedimentos disciplinares.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>R120.9 — Novas informações ou mudanças</h3>
+<p>Se o profissional da contabilidade tomar conhecimento de novas informações ou mudanças em fatos e circunstâncias que possam afetar a eliminação ou redução de uma ameaça a um nível aceitável, ele <strong>deve reavaliar</strong> e tratar essa ameaça de acordo.</p>
+</div>
+
+<div class='card'>
+<h3>120.9A1</h3>
+<p>Permanecer atento durante toda a atividade profissional auxilia o profissional a determinar se surgiram novas informações ou mudanças que:</p>
+<ul>
+<li>(a) afetam o nível de uma ameaça; ou</li>
+<li>(b) afetam as conclusões quanto a se as <strong>salvaguardas</strong> aplicadas continuam apropriadas.</li>
+</ul>
+</div>
+
+<div class='card'>
+<h3>120.9A2</h3>
+<p>Se as novas informações resultarem na identificação de <strong>nova ameaça</strong>, o profissional da contabilidade deve avaliar e, conforme apropriado, tratar essa ameaça (ver itens R120.7 e R120.10).</p>
+</div>
+
+`;
+}
+
+if(secao === 'salvaguardas'){
+conteudo.innerHTML = `<div class='card'><h3>Aplicação de Salvaguardas</h3><p>Devem ser aplicadas medidas para eliminar ou reduzir as ameaças a nível aceitável.</p></div>`;
+}
+
+if(secao === 'itgResumo'){
+conteudo.innerHTML = `<div class='card'><h3>ITG 2000</h3><p>Norma sobre escrituração contábil.</p></div>`;
+}
+
+if(secao === 'nbc26Resumo'){
+conteudo.innerHTML = `<div class='card'><h3>NBC TG 26</h3><p>Apresentação das demonstrações contábeis.</p></div>`;
+}
+
+}
+
+function aplicarDestaques(){
+  const palavras = [
+    "Integridade",
+    "Objetividade",
+    "Competência profissional e devido zelo",
+    "Confidencialidade",
+    "Comportamento profissional",
+    "conflito de interesses",
+    "influência indevida",
+    "julgamento profissional",
+    "salvaguardas",
+    "interesse público",
+    "documentar",
+    "estrutura conceitual"
+  ];
+
+  const contentDiv = document.getElementById("conteudo");
+
+  palavras.forEach(palavra => {
+    const regex = new RegExp(palavra, "gi");
+    contentDiv.innerHTML = contentDiv.innerHTML.replace(regex, match =>
+      `<span class="highlight-key">${match}</span>`
+    );
+  });
+}
+
+// Modificar função carregar para aplicar destaque automático
+const originalCarregar = carregar;
+carregar = function(secao, botao){
+  originalCarregar(secao, botao);
+  aplicarDestaques();
+}
+
+// Abrir menus iniciais
+toggleMenu('nbc100');
+toggleMenu('sec110');
+
+</script>
+
+</body>
+</html>
